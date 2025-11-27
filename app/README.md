@@ -1,224 +1,295 @@
-# Smart Lube Recommender
+# Interlub Grease Recommender
 
-A modern web dashboard for recommending lubricating greases based on cosine similarity. This is a **frontend prototype** demonstrating the UI/UX design and interaction patterns. All data and ML calculations are currently mocked.
+Sistema de recomendacion de grasas industriales basado en similitud coseno y analisis competitivo. Incluye un frontend moderno en React y un backend FastAPI con modelos de machine learning.
 
-## 🎯 Features
+## Caracteristicas
 
-- **Grease Recommender**: Query-based similarity search with visual comparisons
-- **Data Explorer**: Dataset overview with preprocessing pipeline visualization
-- **Regression Model**: Train and use linear regression for property prediction
-- **Metrics Dashboard**: System usage statistics and design rationale
-- **Help & Documentation**: Comprehensive guide and technical explanations
+- **Recomendador de Grasas**: Busqueda por similitud con comparaciones visuales
+- **Explorador de Datos**: Vista general del dataset con visualizacion de datos faltantes
+- **Analisis Competitivo**: Comparacion de productos propios vs competencia
+- **Multiples Metodos de Recomendacion**: Por contenido (TF-IDF), por caracteristicas, por rango, hibrido
+- **Panel de Control**: Archivo .bat para iniciar/detener servicios facilmente
 
-## 🚀 Quick Start
+---
 
-### Prerequisites
+## Inicio Rapido
 
-- Node.js 18+ and npm
+### Requisitos Previos
 
-### Installation
+- Node.js 18+ y npm
+- Python 3.10+
+- pip
+
+### Instalacion
+
+1. **Instalar dependencias del frontend:**
 
 ```bash
-# Install dependencies
 npm install
+```
 
-# Start development server
+2. **Instalar dependencias del backend:**
+
+```bash
+cd backend
+pip install -r requirements.txt
+```
+
+### Ejecutar la Aplicacion
+
+#### Opcion 1: Usar el Panel de Control (Recomendado)
+
+Ejecuta el archivo `app.bat` ubicado en la raiz del proyecto:
+
+```
+app.bat
+```
+
+El panel de control ofrece las siguientes opciones:
+
+| Opcion | Descripcion |
+|--------|-------------|
+| 1 | Iniciar servicios (Backend + Frontend) |
+| 2 | Detener servicios |
+| 3 | Reiniciar servicios |
+| 4 | Verificar estado de los servicios |
+| 5 | Abrir navegador (http://localhost:5173) |
+| 6 | Ver documentacion API (http://localhost:8000/docs) |
+| 0 | Salir |
+
+#### Opcion 2: Iniciar Manualmente
+
+**Terminal 1 - Backend:**
+```bash
+cd backend
+python main.py
+```
+
+**Terminal 2 - Frontend:**
+```bash
 npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
 ```
 
-The application will be available at `http://localhost:3000`
+### URLs de Acceso
 
-## 📁 Project Structure
+| Servicio | URL |
+|----------|-----|
+| Frontend | http://localhost:5173 |
+| Backend API | http://localhost:8000 |
+| Documentacion API (Swagger) | http://localhost:8000/docs |
+
+---
+
+## Estructura del Proyecto
 
 ```
-smart-lube-recommender/
-├── src/
-│   ├── components/          # Reusable UI components
-│   │   ├── common/          # Generic components (Button, Input, Card, etc.)
-│   │   ├── layout/          # Layout components (Navbar)
-│   │   ├── recommender/     # Recommender-specific components
-│   │   ├── dataexplorer/    # Data explorer components
-│   │   ├── regressor/       # Regression components
-│   │   └── metrics/         # Metrics components
-│   ├── layouts/             # Page layouts (AppShell)
-│   ├── pages/               # Main page components
+app/
+├── app.bat                      # Panel de control para Windows
+├── index.html                   # HTML principal
+├── package.json                 # Dependencias del frontend
+├── vite.config.ts              # Configuracion de Vite
+├── tailwind.config.js          # Configuracion de Tailwind CSS
+├── tsconfig.json               # Configuracion de TypeScript
+│
+├── backend/                     # Backend FastAPI
+│   ├── main.py                 # Servidor API principal
+│   └── requirements.txt        # Dependencias Python
+│
+├── modelos/                     # Modelos de ML y datos
+│   └── recomendador/
+│       ├── recomendador_grasas.py           # Clase del recomendador
+│       ├── recomendador_grasas_competitivo.py # Recomendador competitivo
+│       ├── datos_grasas_Tec.csv             # Dataset Interlub
+│       ├── Grasas_Consolidado_Total.csv     # Dataset competencia
+│       ├── ejemplos_uso.py                  # Ejemplos de uso
+│       └── ejemplos_competitivo.py          # Ejemplos competitivos
+│
+├── src/                         # Codigo fuente del frontend
+│   ├── main.tsx                # Punto de entrada
+│   ├── App.tsx                 # Componente principal con rutas
+│   ├── api/                    # Cliente API
+│   │   └── apiClient.ts
+│   ├── components/             # Componentes React
+│   │   ├── common/             # Componentes reutilizables
+│   │   ├── layout/             # Layout y navegacion
+│   │   ├── recommender/        # Componentes del recomendador
+│   │   ├── dataexplorer/       # Explorador de datos
+│   │   ├── regressor/          # Componentes de regresion
+│   │   └── metrics/            # Metricas del sistema
+│   ├── contexts/               # Contextos de React
+│   ├── layouts/                # Layouts de pagina
+│   ├── pages/                  # Paginas principales
 │   │   ├── HomeRecommender.tsx
 │   │   ├── DataExplorer.tsx
 │   │   ├── Regressor.tsx
 │   │   ├── MetricsReports.tsx
 │   │   └── HelpAbout.tsx
-│   ├── services/            # Mock data and service stubs
-│   │   ├── mockData.ts
-│   │   ├── recommenderService.ts
-│   │   └── regressionService.ts
-│   ├── types/               # TypeScript type definitions
-│   │   ├── products.ts
-│   │   ├── metrics.ts
-│   │   └── regression.ts
-│   ├── styles/              # Global styles
-│   ├── App.tsx              # Main app with routing
-│   └── main.tsx             # Entry point
-├── index.html
-├── package.json
-├── vite.config.ts
-├── tailwind.config.js
-└── README.md
+│   ├── services/               # Servicios y datos mock
+│   ├── types/                  # Definiciones TypeScript
+│   ├── styles/                 # Estilos globales
+│   ├── i18n/                   # Internacionalizacion
+│   ├── constants/              # Constantes
+│   └── utils/                  # Utilidades
+│
+├── img/                         # Imagenes estaticas
+│   ├── interlub.png
+│   └── tec.svg
+│
+└── public/                      # Archivos publicos
 ```
-
-## 📄 Page Descriptions
-
-### 1. Home / Recommender
-
-Main interface for finding similar greases:
-- Configure query parameters (base oil, thickener, NLGI grade, viscosity, etc.)
-- Get top K recommendations ranked by cosine similarity
-- View results in horizontal bar chart and detailed table
-- Compare query vs product properties using radar chart
-
-### 2. Data Explorer
-
-Understand the dataset and preprocessing:
-- View dataset statistics (records, features, types)
-- Analyze missing data distribution
-- Explore preprocessing pipeline steps
-- See before/after examples of data transformation
-
-### 3. Regressor
-
-Train and use linear regression models:
-- Select target variable to predict
-- Choose predictor features
-- Train model and view performance metrics (R², MAE, RMSE)
-- Make predictions on custom input samples
-- Visualize actual vs predicted with scatter plots
-
-### 4. Metrics & Reports
-
-System usage and design insights:
-- View system metrics (sessions, response times)
-- Weekly activity trends
-- Usability and design rationale
-- Export reports (placeholder for backend integration)
-
-### 5. Help / About
-
-Documentation and guidance:
-- System overview and purpose
-- Cosine similarity explanation with formula
-- Step-by-step usage guide for each page
-- Current limitations and future roadmap
-
-## 🎨 Design Philosophy
-
-### Clean Light Theme
-- Soft light grey/blue background
-- White content cards with rounded corners and subtle shadows
-- Generous padding and clear typography hierarchy
-- Responsive two-column layout (main content + sidebar)
-
-### Accessibility
-- Semantic HTML structure
-- Proper color contrast ratios
-- ARIA labels where needed
-- Keyboard navigation support
-
-### User Experience
-- Progressive disclosure (collapsible advanced options)
-- Immediate visual feedback
-- Clear error states and helper text
-- Intuitive form controls
-
-## 🛠 Technology Stack
-
-- **Framework**: React 18 with TypeScript
-- **Build Tool**: Vite
-- **Styling**: Tailwind CSS
-- **Routing**: React Router v6
-- **Charts**: Recharts
-- **Icons**: Lucide React
-
-## 🔌 Backend Integration Points
-
-All services in `src/services/` have clear TODO comments marking where to replace mock implementations with actual API calls:
-
-1. **Recommender Service** (`recommenderService.ts`)
-   - `POST /api/recommend` - Get recommendations
-   - `GET /api/products/:id` - Get product details
-   - `GET /api/products/count` - Get catalog count
-
-2. **Regression Service** (`regressionService.ts`)
-   - `POST /api/regression/train` - Train model
-   - `POST /api/regression/predict` - Make predictions
-   - `GET /api/regression/features` - Get available features
-
-3. **Metrics Service** (to be created)
-   - `GET /api/metrics/system` - Get system metrics
-   - `GET /api/metrics/usage` - Get usage patterns
-
-See `TODO.md` for comprehensive integration checklist.
-
-## 📝 Development Notes
-
-### Mock Data
-All product data, metrics, and calculations are mocked in `src/services/mockData.ts`. This allows the frontend to be fully functional without a backend.
-
-### Type Safety
-TypeScript interfaces in `src/types/` ensure type safety throughout the application and serve as contracts for future API integration.
-
-### Component Reusability
-Common UI components in `src/components/common/` are designed to be reusable across the entire application, maintaining consistency.
-
-## 🧪 Testing (Future)
-
-```bash
-# Run tests (to be implemented)
-npm run test
-
-# Run tests in watch mode
-npm run test:watch
-
-# Generate coverage report
-npm run test:coverage
-```
-
-## 📦 Building for Production
-
-```bash
-npm run build
-```
-
-The built files will be in the `dist/` directory, ready to be served by any static file server.
-
-## 🤝 Contributing
-
-This is a prototype project. For production deployment:
-1. Implement real backend API
-2. Replace mock data with actual database
-3. Add authentication/authorization
-4. Implement proper error handling
-5. Add comprehensive testing
-6. Set up CI/CD pipeline
-
-## 📄 License
-
-[Your License Here]
-
-## 👥 Authors
-
-Engineering Team
-
-## 🔗 Links
-
-- [Project Documentation](./TODO.md)
-- [API Specification](#) (to be added)
-- [Deployment Guide](#) (to be added)
 
 ---
 
-**Note**: This is a frontend prototype. All data and calculations are mocked for demonstration purposes. See TODO.md for production deployment requirements.
+## Descripcion de Paginas
+
+### 1. Home / Recomendador
+
+Interfaz principal para buscar grasas similares:
+- Configurar parametros de busqueda (aceite base, espesante, grado NLGI, viscosidad, etc.)
+- Obtener las K mejores recomendaciones ordenadas por similitud
+- Visualizar resultados en grafico de barras y tabla detallada
+- Comparar propiedades con grafico radar
+
+### 2. Explorador de Datos
+
+Entender el dataset y preprocesamiento:
+- Ver estadisticas del dataset (registros, caracteristicas, tipos)
+- Analizar distribucion de datos faltantes
+- Explorar el pipeline de preprocesamiento
+- Ver ejemplos de transformacion de datos
+
+### 3. Regresor
+
+Entrenar y usar modelos de regresion lineal:
+- Seleccionar variable objetivo a predecir
+- Elegir caracteristicas predictoras
+- Entrenar modelo y ver metricas de rendimiento (R2, MAE, RMSE)
+- Hacer predicciones con muestras personalizadas
+- Visualizar valores reales vs predichos
+
+### 4. Metricas y Reportes
+
+Estadisticas de uso del sistema:
+- Ver metricas del sistema (sesiones, tiempos de respuesta)
+- Tendencias de actividad semanal
+- Rationale de usabilidad y diseno
+
+### 5. Ayuda / Acerca de
+
+Documentacion y guias:
+- Vision general del sistema
+- Explicacion de similitud coseno con formula
+- Guia de uso paso a paso
+- Limitaciones actuales y roadmap
+
+---
+
+## API Endpoints
+
+### Health Check
+- `GET /api/health` - Verificar estado del servidor
+
+### Dataset
+- `GET /api/dataset/overview` - Resumen del dataset Interlub
+- `GET /api/dataset/overview/rivals` - Resumen del dataset competencia
+- `GET /api/dataset/categorical-options` - Opciones categoricas disponibles
+- `GET /api/dataset/categorical-options/rivals` - Opciones categoricas de rivales
+
+### Productos
+- `GET /api/products` - Listar productos Interlub (paginado)
+- `GET /api/products/count` - Conteo de productos
+- `GET /api/products/{product_id}` - Obtener producto por codigo
+
+### Recomendaciones
+- `GET /api/recommend/by-popularity` - Por popularidad (completitud de datos)
+- `POST /api/recommend/by-characteristics` - Por caracteristicas especificas
+- `POST /api/recommend/by-content` - Por contenido (TF-IDF, similitud coseno)
+- `POST /api/recommend/by-range` - Por rango de una propiedad
+- `POST /api/recommend/hybrid` - Hibrido (contenido + filtros)
+
+### Analisis Competitivo
+- `GET /api/rivals` - Listar productos de competencia
+- `POST /api/recommend/rivals-similar` - Encontrar rivales similares a un producto propio
+- `POST /api/recommend/find-competitor` - Encontrar producto propio para competir con rival
+- `POST /api/recommend/compare` - Comparar producto propio vs rival
+- `GET /api/analysis/gap` - Analisis de gaps competitivos
+- `GET /api/analysis/benchmarking/{propiedad}` - Benchmarking por propiedad
+- `GET /api/analysis/competitive-matrix` - Matriz competitiva completa
+
+---
+
+## Stack Tecnologico
+
+### Frontend
+- React 18 con TypeScript
+- Vite (build tool)
+- Tailwind CSS (estilos)
+- React Router v6 (navegacion)
+- Recharts (graficos)
+- Lucide React (iconos)
+
+### Backend
+- FastAPI (framework web)
+- Uvicorn (servidor ASGI)
+- Pandas (manipulacion de datos)
+- NumPy (operaciones numericas)
+- Scikit-learn (TF-IDF, similitud coseno)
+- Pydantic (validacion de datos)
+
+---
+
+## Desarrollo
+
+### Comandos Disponibles
+
+```bash
+# Frontend
+npm run dev          # Iniciar servidor de desarrollo
+npm run build        # Compilar para produccion
+npm run preview      # Previsualizar build de produccion
+npm run lint         # Ejecutar linter
+
+# Backend
+python main.py       # Iniciar servidor FastAPI
+```
+
+### Puertos por Defecto
+
+- Frontend (Vite): 5173
+- Backend (FastAPI): 8000
+
+### Variables de Entorno
+
+El backend utiliza rutas relativas a su ubicacion. Los archivos CSV deben estar en:
+- `modelos/recomendador/datos_grasas_Tec.csv` (productos Interlub)
+- `modelos/recomendador/Grasas_Consolidado_Total.csv` (productos competencia)
+
+---
+
+## Solucion de Problemas
+
+### El backend no inicia
+1. Verificar que Python 3.10+ esta instalado
+2. Verificar que las dependencias estan instaladas: `pip install -r backend/requirements.txt`
+3. Verificar que los archivos CSV existen en `modelos/recomendador/`
+
+### El frontend no conecta al backend
+1. Verificar que el backend esta corriendo en puerto 8000
+2. Verificar la configuracion CORS en `backend/main.py`
+3. Verificar que no hay firewall bloqueando los puertos
+
+### Errores de CORS
+El backend permite origenes:
+- http://localhost:5173
+- http://localhost:3000
+- http://127.0.0.1:5173
+
+---
+
+## Licencia
+
+Proyecto academico - ITESM
+
+## Autores
+
+Equipo de Ingenieria - Tecnologico de Monterrey
