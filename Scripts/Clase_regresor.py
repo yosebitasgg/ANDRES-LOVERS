@@ -15,5 +15,5 @@ import numpy as np
 3.2 Una función que obtenga una lista con todas las variables
 3.3 Una función que plotte la regresión
 3.4 Output de retorno de recomendaciones y estadísticas de esos    
-    
+
 """
