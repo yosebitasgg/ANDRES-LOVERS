@@ -31,6 +31,16 @@ np.random.seed(42)
 8. Recomendación de las grasas más similares
 """
 
+"""La clase Clase_regresor funciona como un motor de recomendación de grasas lubricantes. Aprende relaciones entre sus
+propiedades usando regresiones lineales basadas en variables correlacionadas y luego utiliza esos modelos para completar
+las características que falten en la entrada del usuario. Con ese “vector objetivo” completo, compara al usuario contra
+todo el catálogo midiendo distancias euclídeas en un espacio normalizado y retorna las grasas más similares. 
+Internamente, la clase analiza correlaciones, selecciona predictores, estandariza datos y entrena modelos finales; 
+externamente, ofrece funciones para evaluar métricas, entrenar los modelos y obtener recomendaciones a partir de la 
+entrada de un usuario."""
+
+
+
 class Clase_regresor():
     def __init__(self, df: pd.DataFrame, umbral: float = 0.3, variables_objetivo: list[str] | None = None):
         """
