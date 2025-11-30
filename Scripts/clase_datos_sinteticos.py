@@ -210,7 +210,6 @@ def verificar_rangos_fisicos(df):
     sentido físico """
     
     num_variables = df.select_dtypes(include=[np.number]).columns.tolist()
-    num_variables.remove("idGrasas")
     df = df[num_variables]
 
     # Valores investigados
@@ -251,7 +250,7 @@ def verificar_rangos_fisicos(df):
             estado = "Dentro de rango" if ok_min and ok_max else "Fuera de rango"
             
             print(f"{col}:")
-            print(f"Observado: min={observed_min}, max={observed_max}")
+            print(f"Observado: min={observed_min:.2f}, max={observed_max:.2f}")
             print(f"Rango físico: {real_min}-{real_max}")
             print(f"Resultado: {estado}\n")
 
@@ -261,7 +260,7 @@ def verificar_rangos_fisicos(df):
 ############# ---------------- #############
 
 if __name__ == "__main__":
-    lenght = 1200
+    lenght = 1280
     df = pd.read_csv("../data/dataset_limpio.csv")
     data = transformacion_data(df, lenght)
     # print(data.describe())
@@ -270,8 +269,27 @@ if __name__ == "__main__":
     index = np.arange(0, lenght)
     data["idGrasa"] = index
     data = data.set_index("idGrasa")
-    data.to_csv("../data/datos_sinteticos_1200.csv", )
+    #verificar_rangos_fisicos(data)
     
+    #### --- limpieza de valores fuera de rango --- ####
+    """Variables fuera de rango: 
+    - Temperatura de Servicio °C max:
+    - Penetracion de Cono a 25 °C 0.1mm min
+    - Penetracion de Cono a 25 °C 0.1mm max
+    - Estabilidad Mecánica % max
+    - Resistencia al Lavado por Agua a 80 °C % min
+    - Resistencia al Lavado por Agua a 80 °C % max
+    """
     
+    data = data.loc[data["Temperatura de Servicio °C max"].between(80, 260)]
+
+    data = data.loc[data["Penetracion de Cono a 25 °C 0.1mm min"].between(220, 475)]
+    data = data.loc[data["Penetracion de Cono a 25 °C 0.1mm max"].between(220, 475)]
+
+    data = data.loc[data["Estabilidad Mecánica % max"].between(0, 20)]
+
+    data = data.loc[data["Resistencia al Lavado por Agua a 80 °C % min"] >= 0]
+    data = data.loc[data["Resistencia al Lavado por Agua a 80 °C % max"] >= 0]
+    #verificar_rangos_fisicos(data)
     
-   
+    data.to_csv("../data/datos_sinteticos_1200.csv")

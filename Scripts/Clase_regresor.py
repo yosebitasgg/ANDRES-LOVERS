@@ -14,6 +14,7 @@ from sklearn.preprocessing import StandardScaler
 #from sklearn.linear_model import ElasticNet
 #from sklearn.linear_model import ElasticNetCV
 from sklearn.metrics.pairwise import cosine_similarity
+from sklearn.metrics import pairwise_distances
 
 np.random.seed(42)
 
@@ -309,7 +310,7 @@ class Clase_regresor():
 
         return vector
     
-    #                                                                           Por si no existen                                                  Se puede cambiar
+    #                                                                           Por si no existen              Se puede cambiar
     def regresor_recomendacion(self, entrada_usuario: dict, variables_similitud: list[str] | None = None, top_k: int = 5, mostrar=True):
         if variables_similitud is None:
             variables_similitud = self.variables_objetivo
@@ -331,10 +332,13 @@ class Clase_regresor():
         catalogo_scaled = scaler_sim.fit_transform(catalogo)
         v_usuario_scaled = scaler_sim.transform(v_usuario)
 
-        sim = cosine_similarity(v_usuario_scaled, catalogo_scaled)[0]
-        indices_top = np.argsort(sim)[::-1][:top_k]
+        # usar distancia euclídea 
+        dists = pairwise_distances(v_usuario_scaled, catalogo_scaled, metric="euclidean")[0]
+
+        # Menor distancia es más parecido 
+        indices_top = np.argsort(dists)[:top_k]
         recomendadas = self.data.iloc[indices_top].copy()
-        recomendadas["similitud"] = sim[indices_top]
+        recomendadas["distancia"] = dists[indices_top]
 
         if mostrar:
             print("\n=== Recomendación de grasas ===")
@@ -342,16 +346,10 @@ class Clase_regresor():
             for k, v in entrada_usuario.items():
                 print(f"  - {k}: {v}")
 
-            """
-            print("\nVector objetivo (tras completar con regresores):")
-            for col in cols_usable:
-                print(f"  - {col}: {vector_obj[col]:.3f}")
-            """
-            
-            print("\nGrasas recomendadas (ordenadas por similitud):")
-            for i, (_, fila) in enumerate(recomendadas.iterrows(), start=1):
+            print("\nGrasas recomendadas (ordenadas por distancia creciente):")
+            for i, (_, fila)  in enumerate( recomendadas.iterrows(), start=1):
                 idg = fila.get("idGrasa", "N/A")
-                print(f"\n#{i}  idGrasa: {idg}  | similitud: {fila['similitud']:.4f}")
+                print(f"\n#{i}  idGrasa: {idg }  | distancia: {fila['distancia']:.4f}")
                 for col in cols_usable:
                     print(f"   {col}: {fila[col]:.3f}")
 
@@ -384,13 +382,67 @@ entrada_usuario = {
 }
 """
 
+################# ----  ---- #################
+#-----  Los valores dentro del dataset  -----#
+################# ----  ---- #################
+
+"""
+Grado NLGI Consistencia:
+Observado: min=0.02, max=2.98
+Rango físico: 0-5
+
+Viscosidad del Aceite Base a 40 °C:
+Observado: min=40.13, max=2481.34
+Rango físico: 40-4000
+
+Punto de Gota °C:
+Observado: min=96.63, max=350.15
+Rango físico: 80-400
+
+Punto de Soldadura Cuatro Bolas, kgf:
+Observado: min=250.01, max=946.43
+Rango físico: 200-1000
+
+Temperatura de Servicio °C min:
+Observado: min=-45.94, max=8.18
+Rango físico: -60-20
+
+Temperatura de Servicio °C max:
+Observado: min=80.87, max=251.54
+Rango físico: 80-260
+
+Penetracion de Cono a 25 °C 0.1mm min:
+Observado: min=220.13, max=428.84
+Rango físico: 220-475
+
+Penetracion de Cono a 25 °C 0.1mm max:
+Observado: min=226.96, max=469.57
+Rango físico: 220-475
+
+Estabilidad Mecánica % min:
+Observado: min=0.02, max=10.95
+Rango físico: 0-20
+
+Estabilidad Mecánica % max:
+Observado: min=0.10, max=19.91
+Rango físico: 0-20
+
+Resistencia al Lavado por Agua a 80 °C % min:
+Observado: min=0.01, max=7.27
+Rango físico: 0-15
+
+Resistencia al Lavado por Agua a 80 °C % max:
+Observado: min=0.05, max=6.77
+Rango físico: 0-15
+
+"""
+
 ########### Ejemplo ###########
 # Comentar para ver estadísticas de las variables
 entrada_usuario = {
     "Grado NLGI Consistencia": 1,
-    "Viscosidad del Aceite Base a 40 °C": 460,
-    "Estabilidad Mecánica % min": 14,
-    "Punto de Gota °C": 300
+    "Viscosidad del Aceite Base a 40 °C": 1000,
+    "Resistencia al Lavado por Agua a 80 °C % max": 2
 }
 
 variables_obj = []
@@ -398,7 +450,7 @@ for col, _ in entrada_usuario.items():
     variables_obj.append(col)
 
 # Se instancia la clase con las variables objetivo y el umbral (correlación mínima)
-reg = Clase_regresor(df, umbral=0.35, variables_objetivo=variables_obj)
+reg = Clase_regresor(df, umbral=0.3, variables_objetivo=variables_obj)
 
 # --- ver correlaciones y métricas
 #reg.matriz_de_correlacion()
