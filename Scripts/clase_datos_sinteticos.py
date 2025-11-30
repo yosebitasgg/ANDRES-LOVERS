@@ -45,6 +45,11 @@ La metodología es, evaluada en main_experiment(), es:
 - Evaluar la calidad de los datos sintéticos comparando distribuciones y relaciones con los datos originales.
 """
 
+
+############# ---------------- #############
+#          Clase Datos_sinteticos
+############# ---------------- #############
+
 class Datos_sinteticos():
     def __init__(self, df):
         # - Se asume que df ya está limpio y sin valores nulos
@@ -184,14 +189,18 @@ class Datos_sinteticos():
         data_sintetica = pd.DataFrame(self.scaler.inverse_transform(data_sintetica_scaled), columns=self.num_variables)
         return data_sintetica
     
+    
+############# ---------------- #############
+#          Funciones fuera de la clase
+############# ---------------- #############
 
 # main para escalar y regresar los datos originales
-def transformacion_data(df):
+def transformacion_data(df, lenght):
     """Aplica las transformaciones y genera nuevos datos a partir de la aplicación de la 
     clase Datos_sinteticos"""
     datos = Datos_sinteticos(df)
     datos.escalar_datos()
-    datos.gauss_copulas(lenght = 1_200)
+    datos.gauss_copulas(lenght = lenght)
     datos.verificar_sesgo(datos.return_data(method="Gauss"))
     df = datos.desescalar_datos(datos.return_data(method="Gauss"))
     return df
@@ -245,14 +254,23 @@ def verificar_rangos_fisicos(df):
             print(f"Observado: min={observed_min}, max={observed_max}")
             print(f"Rango físico: {real_min}-{real_max}")
             print(f"Resultado: {estado}\n")
-    
+
+
+############# ---------------- #############
+#          Implementación con main
+############# ---------------- #############
+
 if __name__ == "__main__":
+    lenght = 1200
     df = pd.read_csv("../data/dataset_limpio.csv")
-    data = transformacion_data(df)
+    data = transformacion_data(df, lenght)
     # print(data.describe())
     
     # Guardamos los datos sintéticos
-    data.to_csv("../data/datos_sinteticos_1200.csv")
+    index = np.arange(0, lenght)
+    data["idGrasa"] = index
+    data = data.set_index("idGrasa")
+    data.to_csv("../data/datos_sinteticos_1200.csv", )
     
     
     
