@@ -1,3 +1,4 @@
+
 import numpy as np
 import pandas as pd
 
@@ -176,6 +177,26 @@ class Clase_clusterizador:
         recomendadas = self.data.iloc[idx_recomendadas].copy()
         recomendadas["distancia"] = dists[orden]
 
+        # ---------- Similitud en porcentaje ----------
+        # Usamos una transformación simple: similitud = 1 / (1 + distancia)
+        # y luego la normalizamos a 0-100% respecto a la mejor recomendación.
+        similitud_bruta = 1 / (1 + recomendadas["distancia"])
+        recomendadas["similitud_%"] = (similitud_bruta / similitud_bruta.max() * 100).round(1)
+
+        # ---------- Tabla tabulada ----------
+        # Columnas base
+        cols_tabla = [self.id_col]
+        if "cluster" in recomendadas.columns:
+            cols_tabla.append("cluster")
+        cols_tabla += ["distancia", "similitud_%"] + self.variables_cluster
+
+        # Agregar aplicaciones y beneficios 
+        extra_cols = [c for c in ["aplicaciones", "beneficios"] if c in recomendadas.columns]
+        cols_tabla += extra_cols
+
+        # Nos aseguramos de no repetir columnas
+        cols_tabla = [c for i, c in enumerate(cols_tabla) if c in recomendadas.columns and c not in cols_tabla[:i]]
+
         if mostrar:
             print("\n=== Recomendación basada en clustering ===")
             print("Entrada del usuario:")
@@ -183,28 +204,34 @@ class Clase_clusterizador:
                 print(f"  - {k}: {v}")
 
             print(f"\nCluster asignado al usuario: {cluster_usuario}")
-            print("\nGrasas recomendadas (ordenadas por distancia creciente):")
 
+            print("\nGrasas recomendadas (ordenadas por similitud):")
             for i, (_, fila) in enumerate(recomendadas.iterrows(), start=1):
-                idg = fila.get(self.id_col, "N/A")
-                print(f"\n#{i}  {self.id_col}: {idg}  | distancia: {fila['distancia']:.4f} | cluster: {fila['cluster']}")
-                # Mostrar variables de cluster
-                for col in self.variables_cluster:
-                    print(f"   {col}: {fila[col]:.3f}")
-                # Opcional: mostrar aplicaciones/beneficios
-                if "aplicaciones" in self.data.columns:
-                    print("   aplicaciones:", str(fila["aplicaciones"])[:120], "...")
-                if "beneficios" in self.data.columns:
-                    print("   beneficios:", str(fila["beneficios"])[:120], "...")
+                print(
+                    f"\n#{i}  {self.id_col}: {fila.get(self.id_col, 'N/A')}  "
+                    f"| similitud aprox.: {fila['similitud_%']:.1f}%  "
+                    f"| distancia: {fila['distancia']:.4f}  "
+                    f"| cluster: {fila.get('cluster', 'N/A')}"
+                )
+                # Mostrar un pequeño resumen de aplicaciones y beneficios
+                if "aplicaciones" in recomendadas.columns:
+                    print("   Aplicaciones:", str(fila["aplicaciones"])[:120], "...")
+                if "beneficios" in recomendadas.columns:
+                    print("   Beneficios  :", str(fila["beneficios"])[:120], "...")
+
+            # Tabla tabulada final
+            print("\n===== Tabla de recomendaciones =====")
+            print(recomendadas[cols_tabla].to_string(index=False))
 
         return recomendadas, cluster_usuario
 
-# Ejemplo de uso:
 
-# Cargar tu dataset limpio
+
+
+
+# ================== EJEMPLO DE USO ==================
 df = pd.read_csv("../data/dataset_limpio.csv", encoding="latin1")
 
-# Definimos explícitamente las variables de clustering
 variables_cluster = [
     "Grado NLGI Consistencia",
     "Viscosidad del Aceite Base a 40Â°C. cSt",
@@ -223,19 +250,15 @@ variables_cluster = [
 clusterizador = Clase_clusterizador(
     df,
     variables_cluster=variables_cluster,
-    n_clusters=5,     # puedes ir probando 4, 5, 6...
+    n_clusters=5,
     escala=True,
     id_col="idGrasas"
 )
 
-
-# Entrenamos el modelo
 clusterizador.entrenar_modelo()
 
-# Ver resumen de los grupos
 clusterizador.resumen_clusters()
 
-# Ejemplo de requerimiento del usuario
 entrada_usuario = {
     "Grado NLGI Consistencia": 2,
     "Viscosidad del Aceite Base a 40Â°C. cSt": 460,
@@ -250,7 +273,6 @@ entrada_usuario = {
     "Resistencia al Lavado por Agua a 80 Â°C % min": 1,
     "Resistencia al Lavado por Agua a 80 Â°C % max": 3
 }
-
 
 recomendadas, cluster_usuario = clusterizador.recomendar_grasas(
     entrada_usuario=entrada_usuario,
