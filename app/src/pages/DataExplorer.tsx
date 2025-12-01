@@ -10,12 +10,12 @@ import { SEO } from '../components/common/SEO';
 import { DatasetOverviewTable } from '../components/dataexplorer/DatasetOverviewTable';
 import { MissingDataChart } from '../components/dataexplorer/MissingDataChart';
 import { PreprocessingPipeline } from '../components/dataexplorer/PreprocessingPipeline';
-import { mockPreprocessingSteps } from '../services/mockData';
+import { mockPreprocessingSteps, expandedDataPreprocessingSteps } from '../services/mockData';
 import { datasetApi, type DatasetOverview as ApiDatasetOverview } from '../api/apiClient';
 import { SEO_DATA } from '../constants/seo';
 import type { DatasetFeature } from '../types/metrics';
 
-type DatasetType = 'interlub' | 'rivals';
+type DatasetType = 'interlub' | 'rivals' | 'expanded';
 
 // Convert API feature info to frontend DatasetFeature
 function apiToDatasetFeature(f: { name: string; type: 'numeric' | 'categorical'; missing_percentage: number; non_null_count: number }): DatasetFeature {
@@ -39,9 +39,14 @@ export const DataExplorer: React.FC = () => {
       setIsLoading(true);
       setError(null);
       try {
-        const data = datasetType === 'interlub'
-          ? await datasetApi.getOverview()
-          : await datasetApi.getOverviewRivals();
+        let data;
+        if (datasetType === 'interlub') {
+          data = await datasetApi.getOverview();
+        } else if (datasetType === 'rivals') {
+          data = await datasetApi.getOverviewRivals();
+        } else {
+          data = await datasetApi.getOverviewExpanded();
+        }
         setOverview(data);
       } catch (err) {
         setError('Error loading dataset overview. Make sure the backend is running.');
@@ -86,9 +91,13 @@ export const DataExplorer: React.FC = () => {
           {/* Preprocessing Pipeline Card */}
           <Card
             title="Preprocessing Pipeline"
-            subtitle="Steps applied to prepare data for similarity calculation"
+            subtitle={datasetType === 'expanded'
+              ? "Steps applied to generate synthetic data"
+              : "Steps applied to prepare data for similarity calculation"}
           >
-            <PreprocessingPipeline steps={mockPreprocessingSteps} />
+            <PreprocessingPipeline
+              steps={datasetType === 'expanded' ? expandedDataPreprocessingSteps : mockPreprocessingSteps}
+            />
           </Card>
         </>
       }
@@ -96,7 +105,13 @@ export const DataExplorer: React.FC = () => {
       {/* Main Content: Dataset Overview */}
       <Card
         title="Dataset Overview"
-        subtitle={datasetType === 'interlub' ? 'Interlub products catalog' : 'Competitive products (rivals)'}
+        subtitle={
+          datasetType === 'interlub'
+            ? 'Interlub products catalog'
+            : datasetType === 'rivals'
+              ? 'Competitive products (rivals)'
+              : 'Synthetic expanded dataset (~1200 records)'
+        }
       >
         {/* Dataset Toggle */}
         <div className="flex gap-2 mb-6">
@@ -120,6 +135,16 @@ export const DataExplorer: React.FC = () => {
           >
             Rival Products
           </button>
+          <button
+            onClick={() => setDatasetType('expanded')}
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+              datasetType === 'expanded'
+                ? 'bg-emerald-600 text-white'
+                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+            }`}
+          >
+            Expanded Data
+          </button>
         </div>
         {/* Summary Statistics */}
         {isLoading ? (
@@ -129,9 +154,27 @@ export const DataExplorer: React.FC = () => {
         ) : (
           <>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-              <div className={`rounded-lg p-4 ${datasetType === 'interlub' ? 'bg-primary-50' : 'bg-orange-50'}`}>
-                <div className={`text-2xl font-bold ${datasetType === 'interlub' ? 'text-primary-700' : 'text-orange-700'}`}>{totalRecords}</div>
-                <div className={`text-sm mt-1 ${datasetType === 'interlub' ? 'text-primary-600' : 'text-orange-600'}`}>Total Records</div>
+              <div className={`rounded-lg p-4 ${
+                datasetType === 'interlub'
+                  ? 'bg-primary-50'
+                  : datasetType === 'rivals'
+                    ? 'bg-orange-50'
+                    : 'bg-emerald-50'
+              }`}>
+                <div className={`text-2xl font-bold ${
+                  datasetType === 'interlub'
+                    ? 'text-primary-700'
+                    : datasetType === 'rivals'
+                      ? 'text-orange-700'
+                      : 'text-emerald-700'
+                }`}>{totalRecords}</div>
+                <div className={`text-sm mt-1 ${
+                  datasetType === 'interlub'
+                    ? 'text-primary-600'
+                    : datasetType === 'rivals'
+                      ? 'text-orange-600'
+                      : 'text-emerald-600'
+                }`}>Total Records</div>
               </div>
               <div className="bg-blue-50 rounded-lg p-4">
                 <div className="text-2xl font-bold text-blue-700">{totalFeatures}</div>

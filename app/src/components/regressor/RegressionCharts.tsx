@@ -52,9 +52,9 @@ export const RegressionCharts: React.FC<RegressionChartsProps> = ({
         <h4 className="text-sm font-semibold text-gray-900 mb-3">
           Actual vs Predicted Values
         </h4>
-        <div className="h-80">
+        <div className="h-96">
           <ResponsiveContainer width="100%" height="100%">
-            <ScatterChart margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
+            <ScatterChart margin={{ top: 20, right: 30, bottom: 40, left: 30 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
               <XAxis
                 type="number"
@@ -115,9 +115,9 @@ export const RegressionCharts: React.FC<RegressionChartsProps> = ({
         <h4 className="text-sm font-semibold text-gray-900 mb-3">
           Residuals Distribution
         </h4>
-        <div className="h-64">
+        <div className="h-80">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={histogramData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+            <BarChart data={histogramData} margin={{ top: 20, right: 30, left: 30, bottom: 40 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
               <XAxis
                 dataKey="bin"

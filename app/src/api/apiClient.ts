@@ -84,6 +84,7 @@ export interface CategoricalOptions {
 export const datasetApi = {
   getOverview: () => apiClient.get<DatasetOverview>('/api/dataset/overview'),
   getOverviewRivals: () => apiClient.get<DatasetOverview>('/api/dataset/overview/rivals'),
+  getOverviewExpanded: () => apiClient.get<DatasetOverview>('/api/dataset/overview/expanded'),
   getCategoricalOptions: () => apiClient.get<CategoricalOptions>('/api/dataset/categorical-options'),
   getCategoricalOptionsRivals: () => apiClient.get<CategoricalOptions>('/api/dataset/categorical-options/rivals'),
 };

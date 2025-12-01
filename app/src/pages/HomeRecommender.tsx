@@ -616,6 +616,7 @@ export const HomeRecommender: React.FC = () => {
           <p><span className="text-gray-400">A00573182</span> Barush Caliel Copado Luna</p>
           <p><span className="text-gray-400">A01741569</span> Pedro Manuel Montes Valle</p>
           <p><span className="text-gray-400">A01741944</span> Santiago Pérez Mendoza</p>
+          <p><span className="text-gray-400">A01246417</span> Pedro Emilio Silva Rodríguez</p>
         </div>
       </Card>
     </div>

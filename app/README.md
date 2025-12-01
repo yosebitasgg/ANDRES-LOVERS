@@ -1,82 +1,147 @@
+<div align="center">
+
 # Interlub Grease Recommender
 
-Sistema de recomendacion de grasas industriales basado en similitud coseno y analisis competitivo. Incluye un frontend moderno en React y un backend FastAPI con modelos de machine learning.
+### Aplicación Web de Recomendación de Grasas Industriales
 
-## Caracteristicas
+![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/Tailwind-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 
-- **Recomendador de Grasas**: Busqueda por similitud con comparaciones visuales
-- **Explorador de Datos**: Vista general del dataset con visualizacion de datos faltantes
-- **Analisis Competitivo**: Comparacion de productos propios vs competencia
-- **Multiples Metodos de Recomendacion**: Por contenido (TF-IDF), por caracteristicas, por rango, hibrido
-- **Panel de Control**: Archivo .bat para iniciar/detener servicios facilmente
+<br>
+
+Sistema de recomendación de grasas industriales basado en técnicas de Machine Learning.
+Frontend moderno en React + Backend FastAPI con múltiples modelos de análisis.
+
+[Inicio Rápido](#inicio-rápido) | [Características](#características) | [API Docs](#api-endpoints) | [Stack](#stack-tecnológico)
+
+</div>
 
 ---
 
-## Inicio Rapido
+## Características
+
+<table>
+<tr>
+<td width="50%">
+
+### Recomendador de Grasas
+- Búsqueda por similitud coseno (TF-IDF)
+- Filtrado por características
+- Búsqueda por rangos
+- Método híbrido
+
+</td>
+<td width="50%">
+
+### Análisis Competitivo
+- Comparación con productos rivales
+- Análisis de gaps de mercado
+- Benchmarking por propiedad
+- Matriz competitiva
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### Regresión Lineal
+- Predicción de propiedades
+- Selección automática de predictores
+- Métricas R², RMSE, MAE
+- Recomendación por distancia euclidiana
+
+</td>
+<td width="50%">
+
+### Clustering K-Means
+- Segmentación de productos
+- Análisis del codo
+- Silhouette score
+- Recomendación por cluster
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### Análisis Factorial
+- Reducción de dimensionalidad
+- Scree plot y cargas factoriales
+- Factor scores
+- Descubrimiento de patrones
+
+</td>
+<td width="50%">
+
+### Explorador de Datos
+- Estadísticas de datasets
+- Análisis de datos faltantes
+- Pipeline de preprocesamiento
+- Visualizaciones interactivas
+
+</td>
+</tr>
+</table>
+
+---
+
+## Inicio Rápido
 
 ### Requisitos Previos
 
-- Node.js 18+ y npm
-- Python 3.10+
-- pip
+- **Node.js** 18+ y npm
+- **Python** 3.10+
+- **pip**
 
-### Instalacion
-
-1. **Instalar dependencias del frontend:**
+### Instalación
 
 ```bash
+# 1. Instalar dependencias del frontend
 npm install
-```
 
-2. **Instalar dependencias del backend:**
-
-```bash
+# 2. Instalar dependencias del backend
 cd backend
 pip install -r requirements.txt
 ```
 
-### Ejecutar la Aplicacion
+### Ejecutar la Aplicación
 
-#### Opcion 1: Usar el Panel de Control (Recomendado)
+#### Opción 1: Panel de Control (Recomendado para Windows)
 
-Ejecuta el archivo `app.bat` ubicado en la raiz del proyecto:
-
-```
+```bash
 app.bat
 ```
 
-El panel de control ofrece las siguientes opciones:
-
-| Opcion | Descripcion |
-|--------|-------------|
+| Opción | Descripción |
+|:------:|-------------|
 | 1 | Iniciar servicios (Backend + Frontend) |
 | 2 | Detener servicios |
 | 3 | Reiniciar servicios |
-| 4 | Verificar estado de los servicios |
-| 5 | Abrir navegador (http://localhost:5173) |
-| 6 | Ver documentacion API (http://localhost:8000/docs) |
-| 0 | Salir |
+| 4 | Verificar estado |
+| 5 | Abrir navegador |
+| 6 | Ver documentación API |
 
-#### Opcion 2: Iniciar Manualmente
+#### Opción 2: Iniciar Manualmente
 
-**Terminal 1 - Backend:**
 ```bash
-cd backend
-python main.py
-```
+# Terminal 1 - Backend
+cd backend && python main.py
 
-**Terminal 2 - Frontend:**
-```bash
+# Terminal 2 - Frontend
 npm run dev
 ```
 
 ### URLs de Acceso
 
 | Servicio | URL |
-|----------|-----|
-| Frontend | http://localhost:5173 |
-| Backend API | http://localhost:8000 |
-| Documentacion API (Swagger) | http://localhost:8000/docs |
+|:--------:|-----|
+| **Frontend** | http://localhost:5173 |
+| **Backend API** | http://localhost:8000 |
+| **Swagger Docs** | http://localhost:8000/docs |
 
 ---
 
@@ -84,212 +149,327 @@ npm run dev
 
 ```
 app/
-├── app.bat                      # Panel de control para Windows
-├── index.html                   # HTML principal
-├── package.json                 # Dependencias del frontend
-├── vite.config.ts              # Configuracion de Vite
-├── tailwind.config.js          # Configuracion de Tailwind CSS
-├── tsconfig.json               # Configuracion de TypeScript
-│
-├── backend/                     # Backend FastAPI
-│   ├── main.py                 # Servidor API principal
-│   └── requirements.txt        # Dependencias Python
-│
-├── modelos/                     # Modelos de ML y datos
-│   └── recomendador/
-│       ├── recomendador_grasas.py           # Clase del recomendador
-│       ├── recomendador_grasas_competitivo.py # Recomendador competitivo
-│       ├── datos_grasas_Tec.csv             # Dataset Interlub
-│       ├── Grasas_Consolidado_Total.csv     # Dataset competencia
-│       ├── ejemplos_uso.py                  # Ejemplos de uso
-│       └── ejemplos_competitivo.py          # Ejemplos competitivos
-│
-├── src/                         # Codigo fuente del frontend
-│   ├── main.tsx                # Punto de entrada
-│   ├── App.tsx                 # Componente principal con rutas
-│   ├── api/                    # Cliente API
-│   │   └── apiClient.ts
-│   ├── components/             # Componentes React
-│   │   ├── common/             # Componentes reutilizables
-│   │   ├── layout/             # Layout y navegacion
-│   │   ├── recommender/        # Componentes del recomendador
-│   │   ├── dataexplorer/       # Explorador de datos
-│   │   ├── regressor/          # Componentes de regresion
-│   │   └── metrics/            # Metricas del sistema
-│   ├── contexts/               # Contextos de React
-│   ├── layouts/                # Layouts de pagina
-│   ├── pages/                  # Paginas principales
-│   │   ├── HomeRecommender.tsx
-│   │   ├── DataExplorer.tsx
-│   │   ├── Regressor.tsx
-│   │   ├── MetricsReports.tsx
-│   │   └── HelpAbout.tsx
-│   ├── services/               # Servicios y datos mock
-│   ├── types/                  # Definiciones TypeScript
-│   ├── styles/                 # Estilos globales
-│   ├── i18n/                   # Internacionalizacion
-│   ├── constants/              # Constantes
-│   └── utils/                  # Utilidades
-│
-├── img/                         # Imagenes estaticas
-│   ├── interlub.png
-│   └── tec.svg
-│
-└── public/                      # Archivos publicos
++-- app.bat                          # Panel de control Windows
++-- package.json                     # Dependencias frontend
++-- vite.config.ts                   # Configuración Vite
++-- tailwind.config.js               # Configuración Tailwind
+|
++-- backend/                         # Backend FastAPI
+|   +-- main.py                      # Servidor API principal
+|   +-- requirements.txt             # Dependencias Python
+|
++-- modelos/                         # Modelos de ML
+|   +-- recomendador/                # Similitud coseno + competitivo
+|   |   +-- recomendador_grasas.py
+|   |   +-- recomendador_grasas_competitivo.py
+|   |   +-- datos_grasas_Tec.csv
+|   |   +-- Grasas_Consolidado_Total.csv
+|   +-- regresor/                    # Regresión lineal
+|   |   +-- regresor_grasas.py
+|   +-- cluster/                     # K-Means clustering
+|   |   +-- cluster_grasas.py
+|   +-- factorial/                   # Análisis factorial
+|       +-- factorial_grasas.py
+|
++-- src/                             # Frontend React
+|   +-- pages/                       # Páginas
+|   |   +-- HomeRecommender.tsx      # Recomendador + competitivo
+|   |   +-- DataExplorer.tsx         # Explorador de datos
+|   |   +-- Regressor.tsx            # Regresión lineal
+|   |   +-- Clustering.tsx           # K-Means
+|   |   +-- FactorAnalysis.tsx       # Análisis factorial
+|   |   +-- HelpAbout.tsx            # Ayuda
+|   +-- components/                  # Componentes React
+|   +-- services/                    # Llamadas API
+|   +-- types/                       # Tipos TypeScript
+|
++-- public/data/                     # Datasets
+    +-- datos_sinteticos_1200.csv
 ```
 
 ---
 
-## Descripcion de Paginas
+## Páginas de la Aplicación
 
-### 1. Home / Recomendador
+### 1. Home / Recomendador (`/`)
 
-Interfaz principal para buscar grasas similares:
-- Configurar parametros de busqueda (aceite base, espesante, grado NLGI, viscosidad, etc.)
-- Obtener las K mejores recomendaciones ordenadas por similitud
-- Visualizar resultados en grafico de barras y tabla detallada
-- Comparar propiedades con grafico radar
+**Modo Normal** - 5 algoritmos de recomendación:
 
-### 2. Explorador de Datos
+| Método | Descripción |
+|--------|-------------|
+| Por Contenido (TF-IDF) | Similitud coseno en descripciones textuales |
+| Por Características | Filtrado por aceite base, espesante, temperatura |
+| Por Rango | Búsqueda por rangos numéricos |
+| Por Popularidad | Ranking por completitud de datos |
+| Híbrido | Contenido + filtros numéricos |
 
-Entender el dataset y preprocesamiento:
-- Ver estadisticas del dataset (registros, caracteristicas, tipos)
-- Analizar distribucion de datos faltantes
-- Explorar el pipeline de preprocesamiento
-- Ver ejemplos de transformacion de datos
+**Modo Competitivo** - 6 análisis estratégicos:
 
-### 3. Regresor
+| Método | Descripción |
+|--------|-------------|
+| Rivales Similares | Productos competidores similares |
+| Mejor Competidor | Tu mejor producto vs un rival |
+| Comparar Productos | Comparación cabeza a cabeza |
+| Análisis de Gaps | Oportunidades de mercado |
+| Benchmarking | Comparación estadística |
+| Matriz Competitiva | Vista completa del mercado |
 
-Entrenar y usar modelos de regresion lineal:
-- Seleccionar variable objetivo a predecir
-- Elegir caracteristicas predictoras
-- Entrenar modelo y ver metricas de rendimiento (R2, MAE, RMSE)
-- Hacer predicciones con muestras personalizadas
-- Visualizar valores reales vs predichos
+---
 
-### 4. Metricas y Reportes
+### 2. Explorador de Datos (`/data-explorer`)
 
-Estadisticas de uso del sistema:
-- Ver metricas del sistema (sesiones, tiempos de respuesta)
-- Tendencias de actividad semanal
-- Rationale de usabilidad y diseno
+- Estadísticas de datasets (Interlub, Rivales, Sintético)
+- Distribución de datos faltantes
+- Pipeline de preprocesamiento
+- Tipos de variables
 
-### 5. Ayuda / Acerca de
+---
 
-Documentacion y guias:
-- Vision general del sistema
-- Explicacion de similitud coseno con formula
-- Guia de uso paso a paso
-- Limitaciones actuales y roadmap
+### 3. Regresor (`/regressor`)
+
+**Flujo:**
+1. Seleccionar variable objetivo
+2. Elegir predictores (auto/manual)
+3. Configurar % test
+4. Entrenar y evaluar
+
+**Métricas:** R², RMSE, MAE, Coeficientes
+
+**Salidas:** Predicción de valores o Recomendación de grasas similares
+
+---
+
+### 4. Clustering (`/clustering`)
+
+**Flujo:**
+1. Cargar variables
+2. Análisis del codo (1-10 clusters)
+3. Entrenar K-Means
+4. Obtener recomendaciones por cluster
+
+**Métricas:** Silhouette Score, Inercia (WCSS), K óptimo
+
+---
+
+### 5. Análisis Factorial (`/factor-analysis`)
+
+**Flujo:**
+1. Cargar variables
+2. Generar scree plot
+3. Configurar número de factores
+4. Analizar cargas y scores
+
+**Salidas:** Cargas factoriales, Varianza explicada, Factor scores
 
 ---
 
 ## API Endpoints
 
-### Health Check
-- `GET /api/health` - Verificar estado del servidor
+### Health & Dataset
 
-### Dataset
-- `GET /api/dataset/overview` - Resumen del dataset Interlub
-- `GET /api/dataset/overview/rivals` - Resumen del dataset competencia
-- `GET /api/dataset/categorical-options` - Opciones categoricas disponibles
-- `GET /api/dataset/categorical-options/rivals` - Opciones categoricas de rivales
+```http
+GET  /api/health                           # Estado del servidor
+GET  /api/dataset/overview                 # Stats Interlub
+GET  /api/dataset/overview/rivals          # Stats competencia
+GET  /api/dataset/overview/expanded        # Stats sintético
+GET  /api/dataset/categorical-options      # Opciones categóricas
+```
 
 ### Productos
-- `GET /api/products` - Listar productos Interlub (paginado)
-- `GET /api/products/count` - Conteo de productos
-- `GET /api/products/{product_id}` - Obtener producto por codigo
+
+```http
+GET  /api/products                         # Lista productos (paginado)
+GET  /api/products/count                   # Conteo total
+GET  /api/products/{id}                    # Producto por ID
+GET  /api/rivals                           # Lista rivales
+```
 
 ### Recomendaciones
-- `GET /api/recommend/by-popularity` - Por popularidad (completitud de datos)
-- `POST /api/recommend/by-characteristics` - Por caracteristicas especificas
-- `POST /api/recommend/by-content` - Por contenido (TF-IDF, similitud coseno)
-- `POST /api/recommend/by-range` - Por rango de una propiedad
-- `POST /api/recommend/hybrid` - Hibrido (contenido + filtros)
 
-### Analisis Competitivo
-- `GET /api/rivals` - Listar productos de competencia
-- `POST /api/recommend/rivals-similar` - Encontrar rivales similares a un producto propio
-- `POST /api/recommend/find-competitor` - Encontrar producto propio para competir con rival
-- `POST /api/recommend/compare` - Comparar producto propio vs rival
-- `GET /api/analysis/gap` - Analisis de gaps competitivos
-- `GET /api/analysis/benchmarking/{propiedad}` - Benchmarking por propiedad
-- `GET /api/analysis/competitive-matrix` - Matriz competitiva completa
+```http
+GET  /api/recommend/by-popularity          # Por popularidad
+POST /api/recommend/by-characteristics     # Por características
+POST /api/recommend/by-content             # Por contenido (TF-IDF)
+POST /api/recommend/by-range               # Por rango
+POST /api/recommend/hybrid                 # Híbrido
+```
+
+### Análisis Competitivo
+
+```http
+POST /api/recommend/rivals-similar         # Rivales similares
+POST /api/recommend/find-competitor        # Mejor competidor
+POST /api/recommend/compare                # Comparar productos
+GET  /api/analysis/gap                     # Análisis de gaps
+GET  /api/analysis/benchmarking/{prop}     # Benchmarking
+GET  /api/analysis/competitive-matrix      # Matriz competitiva
+```
+
+### Regresión
+
+```http
+GET  /api/regression/features              # Variables disponibles
+GET  /api/regression/correlation           # Matriz correlación
+GET  /api/regression/correlated-variables  # Variables correlacionadas
+POST /api/regression/train                 # Entrenar modelo
+POST /api/regression/predict               # Predecir
+POST /api/regression/recommend             # Recomendar por regresión
+```
+
+### Clustering
+
+```http
+GET  /api/clustering/variables             # Variables disponibles
+GET  /api/clustering/elbow                 # Análisis del codo
+POST /api/clustering/train                 # Entrenar K-Means
+GET  /api/clustering/summary               # Resumen clusters
+POST /api/clustering/recommend             # Recomendar por cluster
+GET  /api/clustering/products/{cluster}    # Productos del cluster
+```
+
+### Análisis Factorial
+
+```http
+GET  /api/factorial/variables              # Variables disponibles
+GET  /api/factorial/scree                  # Datos scree plot
+POST /api/factorial/train                  # Entrenar modelo
+GET  /api/factorial/loadings               # Cargas factoriales
+GET  /api/factorial/summary                # Resumen factores
+POST /api/factorial/recommend              # Recomendar por factores
+```
 
 ---
 
-## Stack Tecnologico
+## Algoritmos de ML
+
+| Algoritmo | Propósito | Librería |
+|-----------|-----------|----------|
+| **TF-IDF + Coseno** | Matching textual | `sklearn.feature_extraction` |
+| **K-Means** | Segmentación | `sklearn.cluster` |
+| **Regresión Lineal** | Predicción | `sklearn.linear_model` |
+| **Análisis Factorial** | Reducción dim. | `sklearn.decomposition` |
+| **Silhouette** | Calidad clusters | `sklearn.metrics` |
+| **StandardScaler** | Normalización | `sklearn.preprocessing` |
+
+---
+
+## Stack Tecnológico
+
+<table>
+<tr>
+<td align="center" width="50%">
 
 ### Frontend
-- React 18 con TypeScript
-- Vite (build tool)
-- Tailwind CSS (estilos)
-- React Router v6 (navegacion)
-- Recharts (graficos)
-- Lucide React (iconos)
+
+| Tecnología | Versión |
+|:----------:|:-------:|
+| React | 18.2 |
+| TypeScript | 5.0 |
+| Vite | 5.0 |
+| Tailwind CSS | 3.4 |
+| React Router | 6.0 |
+| Recharts | 2.10 |
+| Lucide Icons | - |
+
+</td>
+<td align="center" width="50%">
 
 ### Backend
-- FastAPI (framework web)
-- Uvicorn (servidor ASGI)
-- Pandas (manipulacion de datos)
-- NumPy (operaciones numericas)
-- Scikit-learn (TF-IDF, similitud coseno)
-- Pydantic (validacion de datos)
+
+| Tecnología | Versión |
+|:----------:|:-------:|
+| Python | 3.10+ |
+| FastAPI | 0.100+ |
+| Uvicorn | - |
+| Pandas | 2.0 |
+| NumPy | 1.24 |
+| scikit-learn | 1.3 |
+| Pydantic | 2.0 |
+
+</td>
+</tr>
+</table>
 
 ---
 
 ## Desarrollo
 
-### Comandos Disponibles
+### Comandos
 
 ```bash
 # Frontend
-npm run dev          # Iniciar servidor de desarrollo
-npm run build        # Compilar para produccion
-npm run preview      # Previsualizar build de produccion
-npm run lint         # Ejecutar linter
+npm run dev          # Servidor desarrollo
+npm run build        # Build producción
+npm run preview      # Preview build
+npm run lint         # Linter
 
 # Backend
-python main.py       # Iniciar servidor FastAPI
+python main.py       # Servidor FastAPI
 ```
 
-### Puertos por Defecto
+### Puertos
 
-- Frontend (Vite): 5173
-- Backend (FastAPI): 8000
+| Servicio | Puerto |
+|:--------:|:------:|
+| Frontend (Vite) | 5173 |
+| Backend (FastAPI) | 8000 |
 
-### Variables de Entorno
+### CORS Habilitados
 
-El backend utiliza rutas relativas a su ubicacion. Los archivos CSV deben estar en:
-- `modelos/recomendador/datos_grasas_Tec.csv` (productos Interlub)
-- `modelos/recomendador/Grasas_Consolidado_Total.csv` (productos competencia)
+- `http://localhost:5173`
+- `http://localhost:3000`
+- `http://127.0.0.1:5173`
 
 ---
 
-## Solucion de Problemas
+## Solución de Problemas
 
-### El backend no inicia
-1. Verificar que Python 3.10+ esta instalado
-2. Verificar que las dependencias estan instaladas: `pip install -r backend/requirements.txt`
-3. Verificar que los archivos CSV existen en `modelos/recomendador/`
+<details>
+<summary><b>El backend no inicia</b></summary>
 
-### El frontend no conecta al backend
-1. Verificar que el backend esta corriendo en puerto 8000
-2. Verificar la configuracion CORS en `backend/main.py`
-3. Verificar que no hay firewall bloqueando los puertos
+1. Verificar Python 3.10+ instalado
+2. Instalar dependencias: `pip install -r backend/requirements.txt`
+3. Verificar CSVs en `modelos/recomendador/`
+</details>
 
-### Errores de CORS
-El backend permite origenes:
-- http://localhost:5173
-- http://localhost:3000
-- http://127.0.0.1:5173
+<details>
+<summary><b>Frontend no conecta al backend</b></summary>
+
+1. Verificar backend corriendo en puerto 8000
+2. Revisar configuración CORS en `backend/main.py`
+3. Verificar firewall no bloquea puertos
+</details>
+
+---
+
+## Autores
+
+<div align="center">
+
+| Matrícula | Nombre |
+|:---------:|--------|
+| A01612830 | Yoseba Michel Mireles Ahumada |
+| A00573182 | Barush Caliel Copado Luna |
+| A01741569 | Pedro Manuel Montes Valle |
+| A01741944 | Santiago Pérez Mendoza |
+| A01246417 | Pedro Emilio Silva Rodríguez |
+
+<br>
+
+**Tecnológico de Monterrey** | Métodos Multivariados | 2025
+
+</div>
 
 ---
 
 ## Licencia
 
-Proyecto academico - ITESM
+Proyecto académico - ITESM
 
-## Autores
+---
 
-Equipo de Ingenieria - Tecnologico de Monterrey
+<div align="center">
+
+Hecho por **ANDRES-LOVERS**
+
+</div>

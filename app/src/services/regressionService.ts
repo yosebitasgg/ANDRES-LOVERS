@@ -1,126 +1,119 @@
 /**
  * Regression service - handles linear regression model training and prediction
- * TODO: Replace with actual API calls to ML backend
- *
- * Current implementation: Mock regression calculations
- * Production: Will call POST /api/regression/train and POST /api/regression/predict
+ * Calls the FastAPI backend endpoints
  */
 
+import { apiClient } from '../api/apiClient';
 import type {
   RegressionConfig,
   RegressionResults,
   PredictionInput,
   PredictionOutput,
-  ActualVsPredicted
+  FeaturesResponse,
+  CorrelationMatrixResponse,
+  CorrelatedVariablesResponse,
+  RegressionRecommendationResponse,
+  VectorBuildResponse,
+  TrainAllResponse,
+  FeatureOption,
 } from '../types/regression';
 
 /**
- * Train a regression model (mock)
- * TODO: Replace with POST /api/regression/train
- * Request body: RegressionConfig
- * Response: RegressionResults
+ * Get available features for regression from the backend
  */
-export async function trainRegressionModel(
-  config: RegressionConfig
-): Promise<RegressionResults> {
-  // Simulate training time
-  await new Promise(resolve => setTimeout(resolve, 1500));
-
-  // Generate mock actual vs predicted data for visualization
-  const numSamples = 100;
-  const actualVsPredicted: ActualVsPredicted[] = [];
-  const residuals: number[] = [];
-
-  // Mock data generation with some realistic variance
-  for (let i = 0; i < numSamples; i++) {
-    const actual = 100 + Math.random() * 200; // Mock actual values
-    const error = (Math.random() - 0.5) * 40; // Random error
-    const predicted = actual + error;
-
-    actualVsPredicted.push({ actual, predicted });
-    residuals.push(error);
-  }
-
-  // Mock metrics (would be calculated from actual model performance)
-  const metrics = {
-    r2Train: 0.85 + Math.random() * 0.1,
-    r2Test: 0.78 + Math.random() * 0.08,
-    mae: 12.5 + Math.random() * 5,
-    rmse: 18.3 + Math.random() * 7,
-  };
-
-  return {
-    config,
-    metrics,
-    actualVsPredicted,
-    residuals,
-    trained: true,
-  };
+export async function getAvailableFeatures(): Promise<FeaturesResponse> {
+  return apiClient.get<FeaturesResponse>('/api/regression/features');
 }
 
 /**
- * Make a prediction using trained model (mock)
- * TODO: Replace with POST /api/regression/predict
- * Request body: PredictionInput
- * Response: PredictionOutput
+ * Get correlation matrix for numeric variables
+ */
+export async function getCorrelationMatrix(): Promise<CorrelationMatrixResponse> {
+  return apiClient.get<CorrelationMatrixResponse>('/api/regression/correlation');
+}
+
+/**
+ * Get correlated variables for each target variable
+ */
+export async function getCorrelatedVariables(umbral: number = 0.3): Promise<CorrelatedVariablesResponse> {
+  return apiClient.get<CorrelatedVariablesResponse>(`/api/regression/correlated-variables?umbral=${umbral}`);
+}
+
+/**
+ * Train a regression model
+ */
+export async function trainRegressionModel(config: RegressionConfig): Promise<RegressionResults> {
+  const response = await apiClient.post<RegressionResults>('/api/regression/train', {
+    target_variable: config.targetVariable,
+    predictor_features: config.predictorFeatures.length > 0 ? config.predictorFeatures : null,
+    test_size_percent: config.testSizePercent,
+  });
+  return response;
+}
+
+/**
+ * Train all regression models for all variables
+ */
+export async function trainAllModels(): Promise<TrainAllResponse> {
+  return apiClient.post<TrainAllResponse>('/api/regression/train-all', {});
+}
+
+/**
+ * Make a prediction using a trained model
  */
 export async function makePrediction(
   input: PredictionInput,
   targetVariable: string
 ): Promise<PredictionOutput> {
-  // Simulate prediction time
-  await new Promise(resolve => setTimeout(resolve, 300));
-
-  // Mock prediction logic - in reality would use trained model
-  let predictedValue = 0;
-  let unit = '';
-
-  switch (targetVariable) {
-    case 'dropPoint':
-      // Mock prediction based on some inputs
-      predictedValue = 180 + Math.random() * 80;
-      unit = '°C';
-      break;
-    case 'viscosity40C':
-      predictedValue = 100 + Math.random() * 150;
-      unit = 'cSt';
-      break;
-    case 'maxServiceTemp':
-      predictedValue = 120 + Math.random() * 60;
-      unit = '°C';
-      break;
-    case 'conePenetration':
-      predictedValue = 250 + Math.random() * 80;
-      unit = '0.1 mm';
-      break;
-    default:
-      predictedValue = 100 + Math.random() * 100;
-  }
-
-  // Mock confidence interval
-  const confidence = 0.85 + Math.random() * 0.12;
-
-  return {
-    predictedValue: Math.round(predictedValue * 10) / 10,
-    confidence: Math.round(confidence * 100) / 100,
-    unit,
-  };
+  return apiClient.post<PredictionOutput>('/api/regression/predict', {
+    target_variable: targetVariable,
+    input_features: input,
+  });
 }
 
 /**
- * Get available features for regression
- * TODO: Replace with GET /api/regression/features
+ * Get grease recommendations based on regression
  */
-export async function getAvailableFeatures() {
-  await new Promise(resolve => setTimeout(resolve, 100));
-  // Mock feature list - would come from backend
-  return [
-    'viscosity40C',
-    'nlgiGrade',
-    'conePenetration',
-    'minServiceTemp',
-    'maxServiceTemp',
-    'baseOil',
-    'thickener',
-  ];
+export async function getRegressionRecommendations(
+  inputFeatures: PredictionInput,
+  variablesSimilitud?: string[],
+  topK: number = 5
+): Promise<RegressionRecommendationResponse> {
+  return apiClient.post<RegressionRecommendationResponse>('/api/regression/recommend', {
+    input_features: inputFeatures,
+    variables_similitud: variablesSimilitud,
+    top_k: topK,
+  });
+}
+
+/**
+ * Build target vector by predicting missing values
+ */
+export async function buildTargetVector(
+  inputFeatures: PredictionInput,
+  variablesToPredict?: string[]
+): Promise<VectorBuildResponse> {
+  return apiClient.post<VectorBuildResponse>('/api/regression/build-vector', {
+    input_features: inputFeatures,
+    variables_similitud: variablesToPredict,
+  });
+}
+
+/**
+ * Helper function to get target variable options from features
+ */
+export function getTargetVariableOptions(features: FeatureOption[]): { value: string; label: string }[] {
+  return features
+    .filter(f => f.type === 'numeric')
+    .map(f => ({
+      value: f.name,
+      label: f.displayName,
+    }));
+}
+
+/**
+ * Helper function to format feature for display
+ */
+export function formatFeatureDisplay(feature: FeatureOption): string {
+  return `${feature.displayName}${feature.description ? ` - ${feature.description}` : ''}`;
 }

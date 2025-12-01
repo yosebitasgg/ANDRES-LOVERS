@@ -10,7 +10,8 @@ import { SettingsModal } from './components/common/SettingsModal';
 import { HomeRecommender } from './pages/HomeRecommender';
 import { DataExplorer } from './pages/DataExplorer';
 import { Regressor } from './pages/Regressor';
-import { MetricsReports } from './pages/MetricsReports';
+import { Clustering } from './pages/Clustering';
+import { FactorAnalysis } from './pages/FactorAnalysis';
 import { HelpAbout } from './pages/HelpAbout';
 
 /**
@@ -41,7 +42,8 @@ function App() {
             <Route path="/" element={<HomeRecommender />} />
             <Route path="/data-explorer" element={<DataExplorer />} />
             <Route path="/regressor" element={<Regressor />} />
-            <Route path="/metrics" element={<MetricsReports />} />
+            <Route path="/clustering" element={<Clustering />} />
+            <Route path="/factor-analysis" element={<FactorAnalysis />} />
             <Route path="/help" element={<HelpAbout />} />
           </Routes>
           <SettingsModal />

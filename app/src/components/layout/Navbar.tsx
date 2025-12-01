@@ -11,9 +11,10 @@ import { useSettings } from '../../contexts/SettingsContext';
 
 const navItems = [
   { path: '/', label: 'Home' },
-  { path: '/data-explorer', label: 'Data Explorer' },
   { path: '/regressor', label: 'Regressor' },
-  { path: '/metrics', label: 'Metrics' },
+  { path: '/clustering', label: 'Clustering' },
+  { path: '/factor-analysis', label: 'Factor Analysis' },
+  { path: '/data-explorer', label: 'Data Explorer' },
   { path: '/help', label: 'Help' },
 ];
 

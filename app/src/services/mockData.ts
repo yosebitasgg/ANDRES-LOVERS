@@ -153,6 +153,46 @@ export const mockPreprocessingSteps: PreprocessingStep[] = [
   },
 ];
 
+// Preprocessing steps for expanded/synthetic data generation
+export const expandedDataPreprocessingSteps: PreprocessingStep[] = [
+  {
+    step: 1,
+    name: 'RobustScaler Normalization',
+    description: 'Scale numeric variables using RobustScaler to minimize outlier impact (median-based scaling)',
+    appliesTo: 'numeric',
+  },
+  {
+    step: 2,
+    name: 'Gaussian Copula Modeling',
+    description: 'Fit parametric univariate distributions and model multivariate relationships using GaussianMultivariate copula',
+    appliesTo: 'numeric',
+  },
+  {
+    step: 3,
+    name: 'Synthetic Data Generation',
+    description: 'Generate ~1200 synthetic samples preserving statistical properties and variable correlations',
+    appliesTo: 'numeric',
+  },
+  {
+    step: 4,
+    name: 'Kolmogorov-Smirnov Validation',
+    description: 'Verify distribution similarity between original and synthetic data using KS test (p-value > 0.05)',
+    appliesTo: 'numeric',
+  },
+  {
+    step: 5,
+    name: 'Inverse Scaling',
+    description: 'Transform synthetic data back to original scale using inverse RobustScaler transformation',
+    appliesTo: 'numeric',
+  },
+  {
+    step: 6,
+    name: 'Physical Range Validation',
+    description: 'Filter out values outside realistic physical limits (e.g., NLGI 0-5, Temp 80-260°C, Penetration 220-475)',
+    appliesTo: 'numeric',
+  },
+];
+
 // Mock system metrics
 export const mockSystemMetrics: SystemMetrics = {
   totalSessions: 1247,
