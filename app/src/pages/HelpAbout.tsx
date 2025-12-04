@@ -214,6 +214,7 @@ export const HelpAbout: React.FC = () => {
               <p><span className="text-gray-400">A01741569</span> Pedro Manuel Montes Valle</p>
               <p><span className="text-gray-400">A01741944</span> Santiago Pérez Mendoza</p>
               <p><span className="text-gray-400">A01246417</span> Pedro Emilio Silva Rodríguez</p>
+              <p><span className="text-gray-400">A01738369</span> Diego Barragán Castillo</p>
             </div>
           </Card>
         </>

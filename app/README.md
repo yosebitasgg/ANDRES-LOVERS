@@ -453,6 +453,7 @@ python main.py       # Servidor FastAPI
 | A01741569 | Pedro Manuel Montes Valle |
 | A01741944 | Santiago Pérez Mendoza |
 | A01246417 | Pedro Emilio Silva Rodríguez |
+| A01738369 | Diego Barragán Castillo |
 
 <br>
 
